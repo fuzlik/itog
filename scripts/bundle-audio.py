@@ -1,4 +1,4 @@
-"""Build the offline Apple Silicon transcriber from the existing audio environment."""
+"""Bundle the offline transcriber from the development or macOS 14 release runtime."""
 import json
 import os
 from pathlib import Path
@@ -14,6 +14,8 @@ from zipfile import ZipFile
 
 PROJECT = Path(__file__).resolve().parents[1]
 AUDIO = PROJECT / 'local-data' / 'audio'
+RELEASE_ARCH = os.environ.get('ITOG_RELEASE_ARCH')
+RELEASE_DIR = Path(os.environ.get('ITOG_RELEASE_DIR', PROJECT / 'local-data/release/audio')).resolve()
 SYSTEM_LIBS = ('/usr/lib/', '/System/Library/')
 LOAD_COMMAND = re.compile(
     r'cmd (LC_(?:\w+_DYLIB|RPATH))\s+cmdsize \d+\s+(?:name|path) (.*?) \(offset \d+\)'
@@ -42,11 +44,13 @@ class Bundle:
     def __init__(self, root):
         self.root = root.resolve()
         self.copied = {}
-        self.minimum = (0, 0)
+        self.arch = RELEASE_ARCH or 'arm64'
+        self.release = RELEASE_DIR / self.arch / 'runtime' if RELEASE_ARCH else None
+        self.minimum = (0, 0, 0)
         self.formulas = set()
 
     def binary(self, source, destination):
-        """Copy the arm64 slice, resolve transitive dependencies and sign only the copy."""
+        """Resolve transitive dependencies and sign only the requested architecture's copy."""
         source = source.resolve(strict=True)
         if destination in self.copied:
             if source != self.copied[destination]:
@@ -59,15 +63,22 @@ class Bundle:
         with source.open('rb') as binary:
             magic = binary.read(4)
         if magic in (b'\xca\xfe\xba\xbe', b'\xca\xfe\xba\xbf'):
-            command('/usr/bin/lipo', source, '-thin', 'arm64', '-output', destination)
+            command('/usr/bin/lipo', source, '-thin', self.arch, '-output', destination)
         else:
             copy(source, destination)
         destination.chmod(0o755)
-        info = command('/usr/bin/otool', '-arch', 'arm64', '-l', destination)
+        info = command('/usr/bin/otool', '-arch', self.arch, '-l', destination)
         if not info or 'LC_SEGMENT_64' not in info:
-            raise SystemExit(f'Нет версии arm64 для {source}')
-        for version in re.findall(r'\bminos (\d+\.\d+)', info):
-            self.minimum = max(self.minimum, tuple(map(int, version.split('.'))))
+            raise SystemExit(f'Нет версии {self.arch} для {source}')
+        versions = re.findall(r'(?:\bminos|LC_VERSION_MIN_MACOSX\s+cmdsize \d+\s+version) (\d+\.\d+(?:\.\d+)?)', info)
+        if self.release and not versions:
+            raise SystemExit(f'Не определена минимальная версия macOS для {source.name}.')
+        for version in versions:
+            minimum = tuple(map(int, version.split('.')))
+            minimum += (0,) * (3 - len(minimum))
+            if self.release and minimum > (14, 0, 0):
+                raise SystemExit(f'{source.name} требует macOS {version}, нужно 14.0 или ниже.')
+            self.minimum = max(self.minimum, minimum)
         edits = []
         for kind, name in LOAD_COMMAND.findall(info):
             if kind == 'LC_RPATH':
@@ -85,7 +96,10 @@ class Bundle:
                         raise SystemExit(f'Неизвестный путь {name} в {source}')
                     library = source.parent / relative
                     target = destination.parent / relative
-                elif name.startswith('/'):
+                elif self.release and name.startswith('/usr/local/itog/lib/'):
+                    library = self.release / 'lib' / Path(name).name
+                    target = self.root / 'lib' / library.name
+                elif not self.release and name.startswith('/'):
                     library = Path(name)
                     target = self.root / 'lib' / library.name
                 else:
@@ -96,7 +110,7 @@ class Bundle:
                     edits.extend(['-change', name, rewritten])
         if edits:
             command('/usr/bin/install_name_tool', *edits, destination)
-            info = command('/usr/bin/otool', '-arch', 'arm64', '-l', destination)
+            info = command('/usr/bin/otool', '-arch', self.arch, '-l', destination)
         for kind, name in LOAD_COMMAND.findall(info):
             if kind == 'LC_ID_DYLIB' or name.startswith(SYSTEM_LIBS):
                 continue
@@ -106,6 +120,26 @@ class Bundle:
         command('/usr/bin/codesign', '--force', '--sign', '-', '--timestamp=none', destination)
 
     def runtime(self):
+        if self.release:
+            if not (self.release / 'bin/python3').is_file():
+                raise SystemExit(f'Сначала запустите scripts/prepare-release-audio.py для {self.arch}.')
+            for path in sorted(self.release.rglob('*')):
+                if not path.is_file():
+                    continue
+                target = self.root / path.relative_to(self.release)
+                if path.suffix in ('.so', '.dylib') or path.parent.name == 'bin':
+                    self.binary(path, target)
+                else:
+                    copy(path, target)
+                data = target.read_bytes()
+                if any(os.fsencode(key) in data for key in (PROJECT, Path.home(), '/opt/homebrew/')):
+                    raise SystemExit(f'Локальный путь в публичном пакете: {target.name}')
+            for name in ('ffmpeg', 'ffprobe'):
+                protocols = command(self.root / 'bin' / name, '-v', 'error', '-protocols')
+                inputs, _, outputs = protocols.partition('Input:')[2].partition('Output:')
+                if not set(inputs.split()) == set(outputs.split()) == {'fd', 'file', 'pipe'}:
+                    raise SystemExit(f'Проверьте отключение сети и протоколы {name}.')
+            return
         # The public python3 executable of a framework installation is a
         # trampoline back into its original framework. Copy the real interpreter.
         prefix = Path(sys.base_prefix)
@@ -115,12 +149,11 @@ class Bundle:
         self.binary(executable, self.root / 'bin/python3')
         # CPython reads ._pth before importing anything. No user site, project,
         # developer Python or current working directory participates in imports.
-        (self.root / 'bin/python3._pth').write_text('../lib/python.zip\n../lib/lib-dynload\n../modules\n')
         stdlib = Path(sysconfig.get_path('stdlib'))
         skip = {'test', 'tests', '__pycache__', 'idlelib', 'tkinter', 'turtledemo', 'ensurepip', 'site-packages'}
         with ZipFile(self.root / 'lib/python.zip', 'w') as archive:
             for path in sorted(stdlib.rglob('*.py')):
-                if not skip.intersection(path.relative_to(stdlib).parts):
+                if not skip.intersection(path.relative_to(stdlib).parts) and not path.name.startswith('_sysconfigdata_'):
                     archive.write(path, path.relative_to(stdlib))
         copy(stdlib / 'LICENSE.txt', self.root / 'licenses/Python.txt')
         for path in (stdlib / 'lib-dynload').glob('*.so'):
@@ -147,7 +180,8 @@ class Bundle:
                 raise SystemExit(f'Проверьте {name} командой npm run setup:audio.')
             copy(AUDIO / name, self.root / name)
         self.runtime()
-        for name in ('ffmpeg', 'ffprobe'):
+        (self.root / 'bin/python3._pth').write_text('../lib/python.zip\n../lib/lib-dynload\n../modules\n')
+        for name in (() if self.release else ('ffmpeg', 'ffprobe')):
             tool = shutil.which(name)
             if not tool:
                 raise SystemExit(f'Для сборки нужен {name}.')
@@ -165,10 +199,12 @@ class Bundle:
                                 capture_output=True, text=True, timeout=90)
         if result.returncode or not json.loads(result.stdout).get('available'):
             raise SystemExit(f'Ошибка проверки Audio: {result.stderr} {result.stdout}')
-        print(f'Audio: {len(self.copied)} Mach-O (arm64), macOS {self.minimum[0]}.{self.minimum[1]}+')
+        print(f'Audio: {len(self.copied)} Mach-O ({self.arch}), macOS {self.minimum[0]}.{self.minimum[1]}+')
 
 
 def main():
+    if RELEASE_ARCH is not None and RELEASE_ARCH not in ('arm64', 'x86_64'):
+        raise SystemExit('ITOG_RELEASE_ARCH должен быть arm64 или x86_64.')
     if len(sys.argv) != 2 or sys.platform != 'darwin' or platform.machine() != 'arm64':
         raise SystemExit('macOS arm64: scripts/bundle-audio.sh <Contents/Resources/Audio>')
     output = Path(sys.argv[1]).absolute()

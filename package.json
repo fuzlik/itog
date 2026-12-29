@@ -1,6 +1,6 @@
 {
   "name": "itog",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -11,6 +11,8 @@
     "dev": "vite --host 127.0.0.1 --port 5187 --strictPort",
     "build:mac-web": "node scripts/build-mac-web.mjs",
     "build:mac": "bash scripts/build-mac.sh",
+    "package:dmg": "bash scripts/package-dmg.sh",
+    "test:dmg": "bash scripts/test-dmg.sh",
     "preview": "vite preview --host 127.0.0.1 --port 4187 --strictPort",
     "check": "tsc --noEmit",
     "build": "npm run check && vite build",

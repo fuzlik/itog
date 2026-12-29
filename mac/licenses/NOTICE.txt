@@ -1,0 +1,24 @@
+Итог · Сторонние компоненты
+
+Русскую речь распознаёт модель GigaAM v4 CTC E2E команды Giga.
+Исходная модель и использованный вариант ONNX
+https://github.com/salute-developers/GigaAM
+https://huggingface.co/ai-babai/gigaam-v4-onnx/tree/d39e2a200f596315acef7003d246b65a73e9a327/ctc-e2e
+В пакет входят model.int8.onnx и tokens.txt. Лицензия приведена в GigaAM.txt.
+
+Паузы и речь определяет Silero VAD (Silero Team).
+https://github.com/snakers4/silero-vad
+
+В работе с аудио участвуют Python, NumPy, sherpa-onnx и ONNX Runtime.
+В интерфейсе используются React, Lucide и шрифт Onest.
+Файлы лицензий доступны внутри Итог.app в Contents/Resources/Licenses
+и Contents/Resources/Audio/licenses.
+
+В установщике для macOS используется FFmpeg 9.0.3 с динамическими
+библиотеками на условиях LGPL 2.1 или более поздней версии.
+https://ffmpeg.org/
+https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
+Исходный архив FFmpeg, инструкции и параметры сборки опубликованы вместе
+с выпуском. Исходный код FFmpeg не изменялся.
+https://github.com/fuzlik/itog/releases/tag/v0.4.1
+https://github.com/fuzlik/itog/blob/v0.4.1/docs/macos-release.md
