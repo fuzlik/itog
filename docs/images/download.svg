@@ -1,0 +1,5 @@
+<svg width="222" height="50" viewBox="0 0 222 50" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Скачать для Mac">
+<defs><linearGradient id="surface" x2=".28" y2="1"><stop stop-color="#393745"/><stop offset="1" stop-color="#141318"/></linearGradient></defs>
+<rect width="221" height="49" x=".5" y=".5" rx="24.5" fill="url(#surface)" stroke="#666477"/>
+<g stroke="#fff" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M35 14v14m-6-6 6 6 6-6m-15 7v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/></g>
+<text x="56" y="31.2" fill="#fff" font-family="Helvetica Neue,Arial,sans-serif" letter-spacing="-.26" font-size="17.5" font-weight="600">Скачать для Mac</text></svg>
