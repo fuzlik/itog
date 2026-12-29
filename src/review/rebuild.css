@@ -1,0 +1,28 @@
+.modal:has(.revision-list) { width: min(690px, 100vw - 32px) }
+.modal-inner:has(.revision-list) {
+  display: flex;
+  flex-direction: column;
+  max-height: min(85dvh, 860px);
+}
+.revision-list { overflow: auto; overscroll-behavior: contain; margin: 18px -5px 0; padding: 3px 5px }
+.revision-list fieldset { border: 0; padding: 0; min-width: 0 }
+.revision-list fieldset + fieldset { margin-top: 20px }
+.revision-list legend { font-size: 13px; font-weight: 550; margin-bottom: 8px }
+.revision-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(224px, 100%), 1fr)); gap: 10px }
+.revision-cards label {
+  border-radius: 15px;
+  padding: 14px;
+  border: 1px solid var(--stroke);
+  cursor: pointer;
+  min-width: 0;
+  color: var(--fg);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.revision-cards label:hover { background: var(--thin) }
+.revision-cards label:has(:checked) { border-color: var(--link); background: var(--chip) }
+.revision-heading { display: flex; align-items: center; gap: 9px; font-weight: 600 }
+.revision-heading input { margin: 0; accent-color: var(--signal); width: 16px; height: 16px; cursor: pointer }
+.revision-preview { display: grid; gap: 4px; overflow-wrap: anywhere; margin-top: 10px }
+.revision-preview small { color: var(--sub); font-size: 12px }
+.revision-list + .modal-actions > span { margin-right: auto; font-size: 13px }

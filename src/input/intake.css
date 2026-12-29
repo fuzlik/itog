@@ -1,0 +1,207 @@
+.intake {
+  --pad: 22px;
+  width: min(100% - 48px, 730px);
+  margin: 0 auto;
+  padding: clamp(24px, 6vh, 68px) 0 34px;
+}
+.intake.compare { width: min(100% - 48px, 960px) }
+.intro { display: flex; align-items: center; gap: 14px; margin-bottom: 28px }
+.intro .swatch { width: 48px; height: 48px; border-radius: 14px }
+.intro h1 { font-size: clamp(33px, 4.8vw, 46px); font-weight: 570; line-height: 1.08; letter-spacing: -.057em }
+.editor, .processing .recording-status {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  border-radius: 19px;
+  transition: border-color .16s;
+}
+.editor:focus-within { border-color: color-mix(in srgb, var(--sub) 28%, var(--stroke)) }
+.fields, .meeting-name, .date-button, .date-line, .editor-tools, .intake-actions, .source-label, .banner, .relative-hint, .resume {
+  display: flex;
+  align-items: center;
+}
+.fields { gap: 16px; min-height: 69px; margin: 0 var(--pad); border-bottom: 1px solid var(--stroke) }
+.meeting-name { min-width: 0; flex: 1; gap: 10px; color: var(--placeholder) }
+.meeting-name:focus-within { color: var(--link) }
+.meeting-name input {
+  flex: 1;
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 550;
+  height: 42px;
+  letter-spacing: -.025em;
+  color: var(--fg);
+  outline: none;
+}
+.meeting-name input::placeholder, .writing-area textarea::placeholder { opacity: 1; color: var(--placeholder) }
+.date-line { gap: 3px; flex-shrink: 0 }
+.date-button {
+  position: relative;
+  justify-content: center;
+  background: var(--thin);
+  color: var(--sub);
+  gap: 8px;
+  min-height: 36px;
+  padding: 5px 13px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 50px;
+}
+.date-button.selected { color: var(--fg) }
+.date-button:hover { background: var(--stroke) }
+.date-button:focus-within { outline: 2px solid var(--link); outline-offset: 2px }
+.date-button input { opacity: 0; position: absolute; inset: 0; cursor: pointer; width: 100%; height: 100% }
+.date-button input::-webkit-calendar-picker-indicator { cursor: pointer; position: absolute; inset: 0; width: 100%; height: 100% }
+.date-clear { width: 28px; height: 28px }
+.sources { display: grid; grid-template-columns: minmax(0, 1fr) }
+.sources.double { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.source-input { min-width: 0; padding: 0 var(--pad) }
+.source-input + .source-input { border-left: 1px solid var(--stroke) }
+.source-input.drag-in { background: var(--chip); outline: 2px dashed var(--link); outline-offset: -6px }
+.source-label { margin-top: 14px; justify-content: space-between; font-size: 14px; font-weight: 580; gap: 8px }
+.source-label label { min-width: 0; display: flex; align-items: center; gap: 7px; white-space: nowrap }
+.source-label svg, .recording-name svg { color: var(--link) }
+.source-label button svg, .recording-name button svg { color: inherit }
+.transcript-note { font-size: 13px; color: var(--sub); margin-top: 3px }
+.source-label .icon-btn { width: 28px; height: 28px; margin-right: -5px }
+.writing-area { position: relative; margin: 20px 0 12px }
+.writing-area textarea {
+  display: block;
+  width: 100%;
+  height: clamp(190px, 30vh, 360px);
+  line-height: 1.65;
+  font-size: 16px;
+  resize: none;
+  outline: none;
+  caret-color: var(--link);
+  scrollbar-width: thin;
+  letter-spacing: -.014em;
+}
+.double .writing-area { margin-top: 10px }
+.double textarea { height: clamp(246px, 39vh, 440px); font-size: 15px }
+.writing-area .paste-button {
+  position: absolute;
+  top: 42px;
+  padding: 8px 13px;
+  border-radius: 36px;
+  color: var(--fg);
+  background: var(--thin);
+}
+.double .paste-button { top: 65px }
+.paste-button:hover:enabled { background: var(--stroke) }
+.editor-tools { min-height: 60px; padding: 6px 0; gap: 0 3px; flex-wrap: wrap; border-top: 1px solid var(--stroke) }
+.editor-tools .text-btn:first-of-type, .intake-actions .text-btn { margin-left: -9px }
+.editor-tools .upload-recording { color: var(--link) }
+.tool-divider { display: inline-block; height: 16px; width: 1px; background: var(--stroke); margin: 0 5px }
+.meter { margin-left: auto; font-size: 12px; color: var(--sub); font-variant-numeric: tabular-nums }
+.meter.over { color: var(--danger) }
+.intake-actions { justify-content: space-between; gap: 14px; margin-top: 22px }
+.intake-actions .submit-btn { padding-inline: 22px; min-height: 48px }
+.submit-btn:disabled { opacity: .43; cursor: not-allowed }
+.clear-button:hover:enabled { color: var(--danger) }
+.privacy { margin: 25px auto 0; font-size: 12px }
+.banner, .relative-hint, .resume { gap: 9px; color: var(--sub); margin-top: 15px; font-size: 13px }
+.banner { color: var(--danger) }
+.banner button { height: 26px; width: 26px; color: inherit }
+.resume { flex-wrap: wrap; justify-content: space-between }
+.resume button { color: var(--link) }
+.processing { max-width: 555px; margin: auto; padding: 20px 0 94px }
+.processing .intro h1 { font-size: clamp(27px, 5vw, 36px) }
+.processing .intro { margin-bottom: 22px }
+.processing .recording-status { margin: 0; padding: var(--pad) }
+.recording-status {
+  margin: 18px var(--pad) 8px;
+  padding: 14px 16px;
+  font-size: 14px;
+  border-radius: 14px;
+  background: var(--thin);
+  color: var(--sub);
+  scroll-margin: 20px;
+}
+.recording-name, .recording-stage, .recording-buttons { display: flex; align-items: center; gap: 6px 12px }
+.recording-name { color: var(--fg); overflow-wrap: anywhere }
+.recording-name b { font-size: 16px; font-weight: 550 }
+.recording-name .icon-btn { margin: -4px -6px -4px auto; height: 28px; width: 28px }
+.recording-stage, .recording-buttons { justify-content: space-between; margin-top: 14px; flex-wrap: wrap; font-size: 13px }
+.recording-stage { font-variant-numeric: tabular-nums }
+.recording-buttons span { flex: 1 1 210px }
+.recording-buttons button { color: var(--link); margin-inline: -9px }
+.failed .recording-buttons span, .failed .recording-name > svg { color: var(--danger) }
+.recording-status progress {
+  display: block;
+  width: 100%;
+  appearance: none;
+  height: 6px;
+  margin-top: 9px;
+  border: none;
+  border-radius: 99px;
+  overflow: hidden;
+  background: var(--stroke);
+  accent-color: var(--signal);
+}
+.recording-status progress::-webkit-progress-bar { background: var(--stroke) }
+.recording-status progress::-webkit-progress-value { background: linear-gradient(90deg, var(--signal), #b583ff, #ff9783) }
+.recording-status progress:indeterminate {
+  background: linear-gradient(90deg, transparent, var(--signal), transparent) 0 center / 45% 100% no-repeat var(--stroke);
+  animation: recording-preparation 1.4s ease-in-out infinite alternate;
+}
+.recording-status progress:indeterminate::-webkit-progress-bar { background: transparent }
+@keyframes recording-preparation { to { background-position: 100% center } }
+.rotate { animation: rotation 1s linear infinite }
+@keyframes rotation { to { transform: rotate(360deg) } }
+@media (max-width: 805px) {
+  .intake { --pad: 18px }
+  .sources.double { grid-template-columns: minmax(0, 1fr) }
+  .source-input + .source-input { border: 0; border-top: 1px solid var(--stroke) }
+  .double textarea { height: 185px; font-size: 16px }
+  .source-label { margin-top: 10px }
+  .double .editor-tools { min-height: 48px }
+}
+@media (max-width: 660px) {
+  .intake, .intake.compare { width: calc(100% - 40px); --pad: 16px; padding-top: 14px }
+  .intro { gap: 10px; margin-bottom: 21px }
+  .intro h1 { font-size: clamp(24px, 6.7vw, 33px) }
+  .intro .swatch { width: 40px; height: 40px; border-radius: 12px }
+  .editor { border-radius: 17px }
+  .fields { min-height: 62px; gap: 8px }
+  .meeting-name { gap: 8px }
+  .meeting-name input { font-size: 16px }
+  .writing-area { margin-top: 17px }
+  .writing-area textarea { height: clamp(175px, 28vh, 240px); line-height: 1.55 }
+  .writing-area .paste-button { top: 64px }
+  .editor-tools { min-height: 54px; gap: 0 12px }
+  .editor-tools .text-btn { font-size: 12px; gap: 5px; padding-inline: 0 }
+  .editor-tools .text-btn:first-of-type { margin: 0 }
+  .tool-divider, .meter { display: none }
+  .meter.over, .double .meter { display: block }
+  .intake-actions { margin-top: 16px; gap: 10px }
+  .privacy { margin-top: 18px }
+}
+@media (max-width: 490px) {
+  .fields { align-items: stretch; flex-direction: column; padding: 8px 0 12px; gap: 5px }
+  .meeting-name input { height: 37px }
+  .meeting-name svg { width: 18px }
+  .date-button { font-size: 13px; min-height: 32px; gap: 6px; padding: 5px 10px }
+  .date-clear { width: 34px; height: 32px }
+  .editor-tools { justify-content: space-between; gap: 0 6px }
+  .editor-tools .text-btn { min-height: 40px }
+  .editor-tools svg { width: 15px }
+  .intake-actions { flex-direction: column-reverse; gap: 8px }
+  .intake-actions .text-btn { margin: 0 }
+  .intake-actions .submit-btn, .intake-actions .quiet-btn { width: 100% }
+  .recording-status { font-size: 13px; padding: 12px }
+  .recording-buttons button { font-size: 12px }
+}
+@media (max-width: 365px) {
+  .intake, .intake.compare { width: calc(100% - 32px); --pad: 13px }
+  .writing-area .paste-button { top: 83px }
+  .intro .swatch { width: 34px; height: 34px; border-radius: 10px }
+  .privacy { font-size: 11px }
+}
+@media (max-height: 760px) and (min-width: 661px) {
+  .intake:not(.processing) { padding-block: 14px }
+  .intro { margin-bottom: 20px }
+  .writing-area textarea { height: 192px }
+  .double textarea { height: 240px }
+  .privacy { margin-top: 15px }
+}

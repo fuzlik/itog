@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru" data-prism-launch>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; font-src data: 'self' file:; img-src 'self' file: data:; media-src blob:; form-action 'none'; base-uri 'none';">
+    <title>Итог</title>
+    <link rel="preload" as="image" href="prism/dark.webp" media="(min-width: 601px) and (prefers-color-scheme: dark)">
+    <link rel="preload" as="image" href="prism/light.webp" media="(min-width: 601px) and (prefers-color-scheme: light)">
+    <link rel="stylesheet" href="itog.css">
+    <style>
+      html, body { overscroll-behavior: none }
+      /* Keep the home screen still beneath the native reveal. A background
+         WebKit view can otherwise resume its own entrance half-way through. */
+      html[data-prism-launch] :is(.prism, .hero h1 span, .hero-actions, .hero p, .support, .theme-btn svg) {
+        animation: none;
+      }
+      html[data-prism-launch] .prism-scene::after { content: none }
+      .app-shell .app-bar { padding-top: 40px }
+      .app-shell:not([data-page=home]) .app-bar { padding-bottom: 15px }
+      .wordmark, button { -webkit-user-select: none }
+    </style>
+    <script defer src="itog.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+.mac-workspace .bar-actions { margin-left: auto }
+.show-history { margin-left: 18px; font-size: 13px }
+.saved-state { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--sub) }
+.save-failure {
+  width: min(100% - 48px, 730px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 auto 12px;
+  padding: 8px 14px;
+  gap: 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+}
+.save-failure button { flex-shrink: 0; color: inherit; font-weight: 600 }
+.review .archived-source { color: var(--sub); font-size: 12px; margin: -4px 0 16px }
+.mac-workspace .modal-inner { overflow-wrap: anywhere }
+@media (max-width: 720px) {
+  .mac-workspace .bar-actions { gap: 8px }
+  .mac-workspace .app-bar { padding-inline: 20px }
+  .show-history { margin-left: 10px }
+  .mac-workspace [data-page=review] .show-history span { display: none }
+}
+@media (max-width: 585px) {
+  .saved-state { font-size: 11px; gap: 3px }
+  .mac-workspace .new-meeting { font-size: 12px; padding-inline: 2px }
+  .mac-workspace .wordmark { font-size: 22px; gap: 5px }
+}

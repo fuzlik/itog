@@ -1,0 +1,53 @@
+.prism-scene { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden }
+.prism, .prism img { position: absolute; inset: 0; width: 100%; height: 100% }
+.prism-dark img { opacity: 0 }
+[data-theme=dark] .prism-dark img { opacity: 1 }
+.landing { flex: 1; display: flex; flex-direction: column }
+.hero { margin: auto 0 auto clamp(26px, 7vw, 84px); padding: 33px 0 42px }
+.hero h1 {
+  font-size: clamp(63px, 9.3vw, 103px);
+  font-weight: 550;
+  line-height: .96;
+  letter-spacing: -.056em;
+  margin-left: -.055em;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: clamp(30px, 4.4vw, 48px) }
+.hero-actions button { min-height: 48px; padding: 13px 22px; white-space: nowrap }
+.hero-actions .quiet-btn { background: color-mix(in srgb, var(--fg) 7%, transparent) }
+.hero-actions .quiet-btn:hover:enabled { background: color-mix(in srgb, var(--fg) 14%, transparent) }
+.hero p { font-size: 13px; margin: 14px 0 0 3px; color: var(--sub) }
+.support { padding: 0 6vw clamp(23px, 4vw, 42px); display: flex }
+.support button { color: var(--fg); padding: 8px 10px 8px 7px; gap: 10px; font-size: 13px }
+.drop-overlay {
+  position: fixed;
+  inset: 14px;
+  z-index: 1;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  border: 2px dashed var(--link);
+  border-radius: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: clamp(18px, 3vw, 30px);
+  font-weight: 550;
+}
+@media (max-width: 760px) {
+  .hero { margin-left: 6vw }
+  .hero-actions button { font-size: 13px; padding: 13px 17px }
+  .hero h1 { font-size: clamp(57px, 10.5vw, 76px) }
+}
+@media (max-width: 600px) {
+  .hero { margin: 0 22px; padding: clamp(50px, 10vh, 105px) 0 17px }
+  .hero h1 { font-size: clamp(55px, 14vw, 72px) }
+  .hero-actions { margin-top: 30px }
+  .support { margin-top: auto; padding: 0 19px max(18px, env(safe-area-inset-bottom)) }
+  .support button { padding: 7px 13px 7px 8px; border-radius: 32px; background: var(--surface); box-shadow: 0 2px 12px #07072711 }
+  .support button:hover:enabled { background: var(--surface) }
+}
+@media (max-width: 405px) {
+  .hero-actions { align-items: flex-start; flex-direction: column; gap: 6px }
+  .hero-actions button { min-height: 44px }
+  .hero p { display: none }
+}

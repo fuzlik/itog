@@ -1,0 +1,144 @@
+:root {
+  font: 450 16px/1.45 'Onest Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: -.02em;
+  --bg: #f8f8fa;
+  --fg: #141419;
+  --sub: #68686f;
+  --stroke: #15141c1e;
+  --surface: #fff;
+  --thin: #1010200a;
+  --signal: #6269ff;
+  --link: color-mix(in srgb, var(--signal), #161568 29%);
+  --chip: color-mix(in srgb, var(--signal) 12%, var(--surface));
+  --danger: #b22e42;
+  --placeholder: #757580;
+  --help: #4a4956;
+  color: var(--fg);
+  background: var(--bg);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+:root[data-theme=dark] {
+  --bg: #101013;
+  --fg: #f7f7fa;
+  --sub: #b0afb7;
+  --stroke: #f8f8ff21;
+  --surface: #1c1c20;
+  --thin: #f8f8ff0e;
+  --link: color-mix(in srgb, var(--signal), #fff 50%);
+  --danger: #ff9aab;
+  --placeholder: #a5a4af;
+  --help: #c9c8d3;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p { margin: 0 }
+[hidden] { display: none !important }
+button, input, textarea, select {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+button {
+  cursor: pointer;
+  transition: background .16s, color .16s, border-color .16s, transform .16s, opacity .16s;
+}
+button:active:enabled { transform: scale(.976) }
+button:disabled, input:disabled, textarea:disabled { cursor: default }
+button:disabled { opacity: .55 }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+h1[tabindex="-1"]:focus { outline: none }
+svg { flex: none; stroke-width: 1.8 }
+::selection { color: var(--fg); background: color-mix(in srgb, var(--signal) 25%, var(--surface)) }
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  isolation: isolate;
+}
+.swatch {
+  display: inline-block;
+  width: 25px;
+  height: 25px;
+  border-radius: 8px;
+  flex: none;
+  background: radial-gradient(ellipse at 82% 135%, #ffa97d 0 31%, #ff647c 42%, #c280ff 51%, #533bfa 61%, #06077e 74%, #0d0e25 99%);
+  box-shadow: inset 0 0 0 1px #ffffff38;
+}
+.app-bar, .wordmark, .bar-actions, .icon-btn, .text-btn, .primary-btn, .quiet-btn, .modal-actions, .modal-heading {
+  display: flex;
+  align-items: center;
+}
+.app-bar { justify-content: space-between; padding: 24px clamp(22px, 4.6vw, 50px); gap: 10px }
+[data-page=home] .app-bar { padding-block: clamp(20px, 3.8vw, 38px) }
+.wordmark { font-weight: 650; font-size: 26px; letter-spacing: -.065em; gap: 8px; line-height: 1 }
+.wordmark span { width: 30px; height: 28px; background: currentColor; mask: url(/itog.svg) center / contain no-repeat }
+.bar-actions { gap: 17px }
+.icon-btn, .text-btn { color: var(--sub); justify-content: center; gap: 8px; border-radius: 12px }
+.icon-btn { width: 36px; height: 36px; flex: none }
+.text-btn { font-size: 13px; font-weight: 500; min-height: 36px; padding: 6px 9px }
+.icon-btn:hover:enabled, .text-btn:hover:enabled { color: var(--fg); background: var(--thin) }
+.help-btn { color: var(--help); font-size: 12px; gap: 6px; margin-right: -9px }
+.theme-btn { color: var(--fg); background: var(--thin); border-radius: 50% }
+.theme-btn:hover:enabled { background: var(--stroke) }
+.audio-file-name { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.primary-btn, .quiet-btn {
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.2;
+  gap: 9px;
+  border-radius: 50px;
+  min-height: 44px;
+  padding: 11px 20px;
+}
+.primary-btn { background: var(--fg); color: var(--bg) }
+.primary-btn:hover:enabled { background: color-mix(in srgb, var(--fg) 90%, var(--bg)); transform: translateY(-1px) }
+.quiet-btn { background: var(--thin) }
+.quiet-btn:hover:enabled { background: var(--stroke) }
+body:has(.modal[open]) { overflow: hidden }
+.modal {
+  width: min(475px, calc(100vw - 32px));
+  color: var(--fg);
+  background: var(--surface);
+  padding: 0;
+  border: 1px solid var(--stroke);
+  border-radius: 22px;
+  box-shadow: 0 22px 110px #100f1936;
+  overscroll-behavior: contain;
+}
+.modal::backdrop { background: #10101359; backdrop-filter: blur(5px) }
+.modal-inner { padding: clamp(18px, 5vw, 26px); font-size: 15px; line-height: 1.6; color: var(--sub) }
+.modal-heading { gap: 12px; justify-content: space-between; margin-bottom: 13px; color: var(--fg) }
+.modal-heading h2 { font-size: 24px; font-weight: 580; letter-spacing: -.04em; line-height: 1.2 }
+.modal-heading button { margin-right: -6px }
+.modal-actions { justify-content: flex-end; gap: 10px; margin-top: 24px; flex-wrap: wrap }
+.help-steps { padding-left: 20px; margin: 0; font-size: 14px }
+.help-steps li { padding-left: 5px; margin-bottom: 14px }
+.help-steps li::marker { color: var(--link); font-weight: 600 }
+.help-steps b, .help-data b { display: flex; align-items: center; gap: 6px; color: var(--fg); margin-bottom: 2px; font-weight: 600 }
+.help-data { margin-top: 18px; border-radius: 12px; padding: 14px; font-size: 13px; background: var(--thin) }
+@media (max-width: 600px) {
+  .app-shell .app-bar { padding: 19px 20px }
+  .wordmark { font-size: 23px }
+  .wordmark span { width: 26px }
+  .bar-actions { gap: 9px }
+  .help-btn { font-size: 11.5px }
+}
+@media (max-width: 405px) {
+  .new-meeting { font-size: 12px; padding-inline: 0 }
+}
+@media (pointer: coarse) {
+  .text-btn, .icon-btn { min-height: 44px }
+  .theme-btn { width: 44px }
+}

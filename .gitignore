@@ -1,0 +1,54 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+*.p8
+/secrets/
+*.local
+# Local data and logs
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.log
+/local-data/
+# Dependencies and build output
+node_modules/
+.next/
+.nuxt/
+.expo/
+.vercel/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.gradle/
+.build/
+DerivedData/
+xcuserdata/
+dist/
+build/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+*.tsbuildinfo
+# OS and editor
+.DS_Store
+.idea/
+Thumbs.db
+
+# Local team instructions and private meeting materials
+/AGENTS.md
+/.codex/
+/meetings/

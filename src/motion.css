@@ -1,0 +1,134 @@
+/* The first frame must stay legible if WebKit suspends an inactive window. */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --settle: cubic-bezier(.2, .8, .2, 1);
+    --spring: cubic-bezier(.28, 1.44, .42, 1);
+    --glide: cubic-bezier(.33, 0, .2, 1);
+  }
+  @keyframes arrive {
+    from { opacity: .65; transform: translate3d(0, 7px, 0) }
+    to { opacity: 1; transform: translate3d(0, 0, 0) }
+  }
+  @keyframes rise {
+    from { opacity: .65; translate: 0 .24em; rotate: 1.2deg }
+    to { opacity: 1; translate: 0 0; rotate: 0deg }
+  }
+  @keyframes unfold {
+    from { opacity: .65; scale: .85; rotate: -9deg }
+    to { opacity: 1; scale: 1; rotate: 0deg }
+  }
+  @keyframes arc {
+    from { scale: 1.14; rotate: -5deg; opacity: .65 }
+    to { scale: 1; rotate: 0deg; opacity: 1 }
+  }
+  @keyframes glint {
+    0% { transform: translate3d(-105%, 0, 0) skewX(-22deg); opacity: 0 }
+    35% { opacity: .24 }
+    100% { transform: translate3d(280%, 0, 0) skewX(-22deg); opacity: 0 }
+  }
+  .prism {
+    transform: var(--tilt, translate3d(0,0,0) rotate(0deg)) scale(1.075);
+    will-change: transform;
+    animation: arc .68s var(--settle);
+  }
+  .prism-scene::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 52%;
+    background: linear-gradient(90deg, transparent, #ffdbfa18 32%, #ffebc991 51%, #d2ccff30 65%, transparent);
+    opacity: 0;
+    animation: glint .8s 30ms var(--glide);
+  }
+  .hero h1 span { display: inline-block; transform-origin: left bottom; animation: rise .39s var(--settle) backwards }
+  .hero h1 span:last-child { animation-delay: 35ms }
+  .hero-actions, .hero p, .support { animation: arrive .32s 50ms var(--settle) backwards }
+  .hero p, .support { animation-delay: 85ms }
+  .hero-actions svg, .support svg, .submit-btn svg, .rv-back svg, .history-new svg, .theme-btn svg,
+  .rv-others svg, .support .swatch { transition: transform .19s var(--settle) }
+  .hero-actions .primary-btn:hover:enabled svg { transform: translateY(-3px) }
+  .hero-actions .quiet-btn:hover:enabled svg { transform: translateX(2px) }
+  .support button:hover .swatch { transform: rotate(-8deg) scale(1.12) }
+  .support button:hover svg { transform: translate(2px, -2px) }
+  .theme-btn:hover svg { transform: rotate(24deg) }
+  .history-new:hover:enabled svg { transform: rotate(90deg) }
+  .submit-btn:enabled:hover svg { transform: translateX(3px) }
+  .rv-back:hover svg { transform: translateX(-3px) }
+  .drop-overlay, .modal[open] { animation: pop .18s var(--settle) }
+  @keyframes pop { from { opacity: .65; transform: translateY(9px) scale(.96) } }
+  dialog[open]::backdrop { animation: shade .15s ease-out }
+  @keyframes shade { from { opacity: 0 } }
+
+  /* Animate a few visible rows, independent of meeting length. */
+  .intro, .rv-heading, .recording-status, .rv-recordings, .rv-toolbar, .rv-footer,
+  .rv-editor, .rv-edited, .rv-feedback:not(:empty), #rv-other-rows, .rv-message,
+  .rv-transcript section:first-child .rv-lines:first-child,
+  .source-input + .source-input, .banner, .relative-hint, .recording-stage [role=status] span {
+    animation: arrive .19s var(--settle) backwards;
+  }
+  .recording-stage [role=status] span { display: inline-block }
+  .intake form { animation: arrive .22s 15ms var(--settle) backwards }
+  :is(.intro, .rv-heading) .swatch { animation: unfold .26s var(--spring) }
+  #rv-review > .rv-line:nth-child(-n + 4) { animation: arrive .2s 10ms var(--settle) backwards }
+  #rv-review > .rv-line:nth-child(2) { animation-delay: 25ms }
+  #rv-review > .rv-line:nth-child(3) { animation-delay: 40ms }
+  #rv-review > .rv-line:nth-child(4) { animation-delay: 55ms }
+  .review .rv-toolbar::before { transition: transform .19s var(--settle), width .16s var(--settle) }
+  .review .rv-disclosure {
+    transition: grid-template-rows .19s var(--settle), margin-top .19s var(--settle),
+      visibility 0s, opacity .14s ease-out, translate .17s var(--settle);
+  }
+  .review .rv-disclosure[inert] {
+    opacity: 0;
+    translate: 0 -5px;
+    transition-duration: .15s, .15s, 0s, .1s, .15s;
+    transition-delay: 0s, 0s, .15s, 0s, 0s;
+  }
+  .review .rv-stamp[aria-expanded=true] svg, .review .rv-play svg,
+  .review .rv-timestamp[data-playing]::before { animation: unfold .2s var(--spring) }
+  .rv-solid .lucide-check path, .rv-choice .lucide-check path, .saved-state .lucide-check path {
+    stroke-dasharray: 24;
+    animation: tick .34s var(--settle);
+  }
+  @keyframes tick { from { stroke-dashoffset: 24 } to { stroke-dashoffset: 0 } }
+
+  .recording-status progress::-webkit-progress-value { transition: width .27s var(--settle) }
+  .review .rv-progress [data-smooth] { transition: width .25s linear }
+  .review .rv-progress span::after { transition: transform .2s var(--spring), box-shadow .22s }
+  .rv-track:is(:hover, :focus-within) .rv-progress span::after {
+    transform: scale(1.22);
+    box-shadow: 0 0 0 4px var(--chip);
+  }
+  .review .rv-player { transition: background-color .32s, border-color .32s }
+  .review .rv-player[data-running] {
+    background: color-mix(in srgb, var(--surface), var(--signal) 4%);
+    border-color: color-mix(in srgb, var(--stroke), var(--signal) 26%);
+  }
+  :is(.recording-status:has(progress), .rv-file:has(+ .rv-player[data-running])) .lucide-audio-lines path {
+    transform-origin: center;
+    animation: levels .72s ease-in-out var(--phase, 0s) infinite alternate;
+  }
+  .lucide-audio-lines path:nth-child(2n) { --phase: -.52s }
+  .lucide-audio-lines path:nth-child(3n) { --phase: -.94s }
+  .lucide-audio-lines path:nth-child(5) { --phase: -.24s }
+  @keyframes levels { 0% { transform: scaleY(.35) } 60% { transform: scaleY(1.05) } 100% { transform: scaleY(.63) } }
+
+  /* Crossfade the two local textures without snapshotting the window. */
+  .prism-dark img { transition: opacity .19s ease-out }
+  .hero h1, .prism-scene { transform-origin: left top }
+  :root { transition: background-color .16s ease-out }
+  .hero h1, .wordmark { transition: color .16s ease-out }
+  .theme-btn svg { animation: unfold .21s var(--settle) }
+  dialog#history-panel[open] { animation: drawer .22s var(--settle) }
+  @keyframes drawer { from { transform: translate3d(-100%,0,0) } }
+  .history-search { transition: background .2s, border-color .2s, box-shadow .2s }
+}
+/* Includes the native recording progress styles and pending interactions. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, dialog::backdrop {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+  button:active:enabled, .primary-btn:hover:enabled, .review button:active:enabled { transform: none }
+}

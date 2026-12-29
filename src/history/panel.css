@@ -1,0 +1,147 @@
+.mac-workspace { --history-width: clamp(256px, 24vw, 296px) }
+#history-panel {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 2;
+  width: var(--history-width);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-right: 1px solid var(--stroke);
+  background: color-mix(in srgb, var(--bg), var(--fg) 2.5%);
+  color: var(--fg);
+  font-size: 13px;
+  overflow: hidden;
+}
+dialog#history-panel {
+  width: min(312px, 100vw - 42px);
+  box-shadow: 12px 0 56px #10102321;
+}
+#history-panel::backdrop { background: #10102042; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px) }
+body:has(dialog#history-panel[open]) { overflow: hidden }
+.history-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 13px 15px;
+}
+.history-content :is(header, footer), .history-search, .history-new, .history-loading {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+.history-content header { justify-content: space-between; padding-left: 9px; margin-bottom: 16px }
+.history-content h2 { font-size: 21px; font-weight: 590; line-height: 1.18; letter-spacing: -.047em }
+.history-new {
+  min-height: 39px;
+  padding: 0 12px;
+  gap: 8px;
+  border-radius: 11px;
+  color: var(--link);
+  background: var(--chip);
+  font-size: 14px;
+  font-weight: 565;
+}
+.history-new:hover:enabled { background: color-mix(in srgb, var(--signal) 10%, var(--chip)) }
+.history-new kbd { font: inherit; margin-left: auto; font-size: 12px; font-weight: 480; letter-spacing: .01em }
+.history-search {
+  min-height: 35px;
+  padding: 0 5px 0 11px;
+  margin: 10px 0 6px;
+  gap: 8px;
+  border-radius: 10px;
+  background: var(--thin);
+  color: var(--sub);
+  border: 1px solid transparent;
+}
+.history-search:focus-within {
+  color: var(--link);
+  background: var(--surface);
+  border-color: var(--signal);
+  box-shadow: 0 0 0 2px var(--chip);
+}
+.history-search input { appearance: none; flex: 1; height: 33px; color: var(--fg); outline: none }
+.history-search input::placeholder { color: var(--sub); opacity: 1 }
+.history-search input::-webkit-search-cancel-button { display: none }
+.history-search .icon-btn { width: 25px; height: 25px; border-radius: 50% }
+
+.history-results { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; margin: 0 -13px; padding: 0 13px 8px }
+.history-results ul { list-style: none; padding: 0; margin: 0 }
+.history-results h3 { margin: 18px 10px 6px; color: var(--sub); font-weight: 535; letter-spacing: -.01em; font-size: 12px }
+.history-row { position: relative; margin-bottom: 2px }
+.history-open {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 16px minmax(0, 1fr) 34px;
+  gap: 3px 9px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 11px;
+  text-align: left;
+  min-height: 44px;
+}
+.history-open > svg { color: var(--sub) }
+.history-open:is(:hover:enabled, :focus-visible) { background: var(--thin) }
+.history-open[aria-current] { background: var(--chip) }
+.history-open[aria-current] :is(.history-name, svg) { color: var(--link) }
+.history-name, .history-preview { overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.history-name { font-size: 14px; font-weight: 550; letter-spacing: -.025em }
+.history-preview { grid-column: 2 / -1; color: var(--sub); font-size: 12px; line-height: 1.45 }
+.history-open time { color: var(--sub); font-size: 11.5px; font-variant-numeric: tabular-nums; text-align: right }
+.history-open mark { background: color-mix(in srgb, var(--signal) 19%, transparent); color: inherit; border-radius: 3px }
+.history-delete.icon-btn {
+  position: absolute;
+  top: 5px;
+  right: 4px;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  color: var(--sub);
+}
+.history-delete:is(:hover:enabled, :focus-visible) { color: var(--danger); background: color-mix(in srgb, var(--danger) 9%, transparent) }
+@media (hover: hover) and (pointer: fine) {
+  .history-row:not(:hover, :focus-within) .history-delete { opacity: 0; pointer-events: none }
+  .history-row:is(:hover, :focus-within) time { visibility: hidden }
+}
+@media (hover: none), (pointer: coarse) {
+  .history-open { padding-right: 40px }
+  .history-delete.icon-btn { min-height: 36px; top: 50%; translate: 0 -50% }
+}
+.history-empty, .history-loading, .history-error, .history-content footer { color: var(--sub) }
+.history-loading { gap: 7px; padding: 15px 10px 4px }
+.history-empty { padding: clamp(24px, 7vh, 68px) 20px; text-align: center }
+.history-empty p { font-size: 14px; color: var(--fg); margin: 9px 0 3px; font-weight: 535; line-height: 1.4; text-wrap: balance }
+.history-empty span { font-size: 12px }
+.history-error { padding: 16px 10px 4px; overflow-wrap: anywhere }
+.history-error p { color: var(--danger) }
+.history-error button { color: var(--link); margin-left: -9px }
+.history-content footer { padding: 12px 10px 2px; gap: 7px; font-size: 12px; border-top: 1px solid var(--stroke) }
+
+@media (min-width: 1000px) {
+  .mac-workspace > .app-shell { container: meeting / inline-size }
+  .mac-workspace[data-history=open] > .app-shell { margin-left: var(--history-width) }
+  .mac-workspace[data-history=open] .app-bar { padding-inline: clamp(24px, 4.6cqw, 50px) }
+  .mac-workspace[data-history=open] .hero { margin-left: clamp(38px, 7cqw, 84px) }
+  .mac-workspace[data-history=open] .hero h1 { font-size: clamp(63px, 9.3cqw, 103px) }
+  .mac-workspace[data-history=open] .hero-actions { margin-top: clamp(30px, 4.4cqw, 48px) }
+  .mac-workspace[data-history=open] .support { padding-inline: 6cqw }
+  .mac-workspace[data-history=open] :is(.intro, .review) h1 { font-size: clamp(33px, 4.8cqw, 46px) }
+}
+@container meeting (width < 900px) {
+  .mac-workspace .review .rv-tools { position: static; opacity: 1; padding-left: 0 }
+  .mac-workspace .review .rv-line { grid-template-columns: 112px minmax(0, 1fr) auto; column-gap: 11px }
+}
+@container meeting (width <= 805px) {
+  .mac-workspace .intake { --pad: 18px }
+  .mac-workspace .sources.double { grid-template-columns: minmax(0, 1fr) }
+  .mac-workspace .source-input + .source-input { border: 0; border-top: 1px solid var(--stroke) }
+  .mac-workspace .double textarea { height: 185px; font-size: 16px }
+}
+@media (max-height: 560px) {
+  .history-content { padding-top: 33px; padding-bottom: 10px }
+  .history-content header { margin-bottom: 10px }
+  .history-empty { padding-block: 20px }
+}
